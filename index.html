@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Nauki IT &amp; Cybersecurity — 500 Dni (PL / EN)</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-panel: rgba(13, 20, 36, 0.88);
+      --bg-card: rgba(17, 26, 46, 0.92);
+      --bg-input: rgba(9, 14, 26, 0.9);
+      --border: rgba(56, 189, 248, 0.22);
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --wallpaper: url('assets/wallpapers/cyber-grid.svg');
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image: linear-gradient(rgba(6, 10, 19, 0.78), rgba(6, 10, 19, 0.86)), var(--wallpaper);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 13, 24, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #0284c7, #22c55e);
+      color: #030712;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .brand small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    /* Language Switcher Slider */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+    .lang-opt {
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 999px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .lang-opt.active {
+      background: var(--accent);
+      color: #04101f;
+    }
+    select, button, input[type="text"], textarea {
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--bg-input);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+    }
+    button {
+      cursor: pointer;
+      transition: 0.15s ease;
+      font-weight: 600;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    button.success {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 96px);
+      position: sticky;
+      top: 76px;
+    }
+    @media (max-width: 960px) {
+      .sidebar { position: static; max-height: 440px; }
+    }
+    .progress-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      width: 3.2%;
+      transition: width 0.25s ease;
+    }
+    .lesson-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .lesson-item {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lesson-item.active {
+      border-color: var(--accent);
+      background: rgba(2, 132, 199, 0.22);
+    }
+    .lesson-item.done {
+      border-left: 3px solid var(--accent-2);
+    }
+    .lesson-item.exam {
+      border-right: 3px solid var(--warn);
+    }
+    .badge-status {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .st-progress { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .st-todo { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .main-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .section-box {
+      background: rgba(10, 16, 30, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .section-box h3 {
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px 0;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid var(--border-soft);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: rgba(15, 23, 42, 0.9); color: #bae6fd; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(2, 6, 23, 0.85);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+      font-size: 12.5px;
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .copy-btn {
+      padding: 3px 8px;
+      font-size: 11px;
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      flex-shrink: 0;
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .glossary-item {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .chk-row input { margin-top: 3px; accent-color: #22c55e; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    p, li { line-height: 1.6; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">SOC 500</div>
+      <div>
+        <h1 id="appTitle">Mapa Nauki IT &amp; Cybersecurity — 500 Dni</h1>
+        <small id="appSub">MacBook Intel i3 · 8 GB RAM · Ścieżka Junior SOC Analyst</small>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="lang-switch" id="langSwitch" title="PL / EN">
+        <span class="lang-opt active" data-lang="pl">PL</span>
+        <span class="lang-opt" data-lang="en">EN</span>
+      </div>
+      <select id="wallpaperSelect" title="Tapeta / Wallpaper">
+        <option value="assets/wallpapers/cyber-grid.svg">Tapeta: Cyber Grid</option>
+        <option value="assets/wallpapers/soc-radar.svg">Tapeta: SOC Radar</option>
+        <option value="assets/wallpapers/terminal-obsidian.svg">Tapeta: Terminal Obsidian</option>
+        <option value="none">Tło: Czysty ciemny</option>
+      </select>
+      <label style="cursor:pointer;">
+        <input type="file" id="customWallpaperInput" accept="image/*" style="display:none;" />
+        <span style="display:inline-block;padding:7px 10px;border:1px solid var(--border-soft);border-radius:8px;font-size:12px;background:var(--bg-input);" id="btnUploadBg">+ Własna tapeta</span>
+      </label>
+      <button id="btnJump5">Lekcja 5</button>
+      <button id="btnJump17" class="primary">Lekcja 17</button>
+      <button id="btnExport">Eksport JSON</button>
+      <label style="cursor:pointer;">
+        <input type="file" id="importInput" accept=".json" style="display:none;" />
+        <span style="display:inline-block;padding:7px 10px;border:1px solid var(--border-soft);border-radius:8px;font-size:12px;background:var(--bg-input);" id="btnImport">Import JSON</span>
+      </label>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="progress-box">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+          <span id="lblProgress">Postęp ogólny</span>
+          <span id="progressText">16 / 500 (3.2%)</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <select id="stageFilter"></select>
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="searchInput" placeholder="Szukaj lekcji lub tematu..." style="flex:1;" />
+        <select id="statusFilter" style="width:125px;">
+          <option value="all">Wszystkie</option>
+          <option value="todo">Do zrobienia</option>
+          <option value="progress">W toku</option>
+          <option value="done">Ukończone</option>
+        </select>
+      </div>
+
+      <div class="lesson-list" id="lessonList"></div>
+    </aside>
+
+    <main class="main-card" id="lessonDetail"></main>
+  </div>
+
+  <script>
+    const STAGES = [
+      { id: 1, range: [1, 60], pl: "Etap 1 (1–60): Podstawy IT, systemy i diagnostyka", en: "Stage 1 (1–60): IT Fundamentals, Systems & Diagnostics" },
+      { id: 2, range: [61, 130], pl: "Etap 2 (61–130): Linux, administracja, Python i lab", en: "Stage 2 (61–130): Linux, Administration, Python & Lab" },
+      { id: 3, range: [131, 220], pl: "Etap 3 (131–220): Cybersecurity, SOC, IR i Web Security", en: "Stage 3 (131–220): Cybersecurity, SOC, IR & Web Security" },
+      { id: 4, range: [221, 310], pl: "Etap 4 (221–310): Ethical Hacking i zaawansowane Kali", en: "Stage 4 (221–310): Ethical Hacking & Advanced Kali" },
+      { id: 5, range: [311, 380], pl: "Etap 5 (311–380): AI, automatyzacja i AI Security", en: "Stage 5 (311–380): AI, Automation & AI Security" },
+      { id: 6, range: [381, 500], pl: "Etap 6 (381–500): Projekty, portfolio i rynek pracy", en: "Stage 6 (381–500): Projects, Portfolio & Job Readiness" }
+    ];
+
+    const CUSTOM_LESSONS = {
+      5: {
+        titlePl: "Procesy systemowe, monitorowanie i aktywność komputera",
+        titleEn: "System Processes, Monitoring & Computer Activity",
+        goalPl: "Rozumieć, czym jest proces i PID, jak obserwować obciążenie CPU/RAM na 8 GB RAM oraz jak bezpiecznie uruchomić i zakończyć własny proces testowy.",
+        goalEn: "Understand processes and PIDs, monitor CPU/RAM pressure on 8 GB RAM, and safely launch and terminate your own background test process.",
+        theoryPl: [
+          "Proces (Process) to uruchomiona instancja programu lub zadanie wykonywane przez system. Jedna aplikacja może uruchamiać wiele procesów jednocześnie.",
+          "Na MacBooku z 8 GB RAM kluczowym wskaźnikiem jest Memory Pressure oraz Swap Used — gdy pamięć RAM się zapełnia, system zrzuca dane na dysk SSD, co powoduje spowolnienia.",
+          "PID (Process ID) to unikalny numer procesu w danej chwili. Perspektywa SOC: nieznany lub obciążający proces wymaga sprawdzenia nazwy, konta użytkownika, ścieżki pliku i połączeń sieciowych, a nie zgadywania."
+        ],
+        theoryEn: [
+          "A Process is a running instance of a program or system task. A single application often spawns multiple processes simultaneously.",
+          "On a MacBook with 8 GB RAM, Memory Pressure and Swap Used are critical indicators—when RAM fills up, macOS pages data to SSD, slowing down the system.",
+          "PID (Process ID) uniquely identifies a running process. SOC perspective: an unfamiliar or high-CPU process requires verifying its binary path, owner account, and network sockets before drawing conclusions."
+        ],
+        commands: [
+          { cmd: "ps aux | head -n 15", descPl: "Lista uruchomionych procesów (pierwsze 15 linii).", descEn: "List running processes (first 15 lines).", notePl: "Kolumny USER, PID, %CPU, %MEM, COMMAND.", noteEn: "Check USER, PID, %CPU, %MEM, COMMAND." },
+          { cmd: "top -o cpu -n 15", descPl: "Podgląd procesów na żywo sortowany po CPU (wyjście: q).", descEn: "Live process view sorted by CPU (press q to quit).", notePl: "Obserwuj skoki CPU bez zabijania procesów systemowych.", noteEn: "Observe CPU spikes without killing system tasks." },
+          { cmd: "ps -p $$ -o pid,ppid,stat,comm", descPl: "Informacje o bieżącej powłoce Terminala i jej procesie nadrzędnym.", descEn: "Inspect current Terminal shell PID and parent PPID.", notePl: "$$ oznacza PID Twojej aktualnej sesji shell.", noteEn: "$$ expands to your active shell PID." },
+          { cmd: "sleep 300 & echo $!", descPl: "Uruchamia testowy proces w tle i wypisuje jego PID.", descEn: "Starts a background test process and prints its PID.", notePl: "Zapisz wypisany numer PID do następnego kroku.", noteEn: "Note the printed PID for inspection and cleanup." }
+        ],
+        taskPl: "Uruchom `sleep 300 &`, sprawdź jego PID przez `echo $!`, podejrzyj proces poleceniem `ps -p TWOJ_PID -o pid,ppid,stat,command`, a następnie zakończ go przez `kill TWOJ_PID` i sprawdź stan Memory Pressure w Activity Monitor.",
+        taskEn: "Run `sleep 300 &`, get its PID with `echo $!`, inspect it via `ps -p YOUR_PID -o pid,ppid,stat,command`, terminate it with `kill YOUR_PID`, and check Memory Pressure in Activity Monitor.",
+        glossary: [
+          ["Proces", "Process"],
+          ["Identyfikator procesu", "Process ID (PID)"],
+          ["Proces w tle", "Background process"],
+          ["Zakończyć proces", "Terminate / Kill process"],
+          ["Presja pamięci", "Memory pressure"],
+          ["Złośliwe oprogramowanie", "Malware"]
+        ],
+        checksPl: [
+          "Rozróżniam aplikację, proces oraz numer PID.",
+          "Potrafię wyjść z `top` (klawisz `q`) oraz bezpiecznie uruchomić (`&`) i zakończyć (`kill`) własny proces.",
+          "Wiem, jak odczytać Memory Pressure w Activity Monitor na 8 GB RAM."
+        ],
+        checksEn: [
+          "I can distinguish between an application, a process, and a PID.",
+          "I know how to exit `top` (`q`) and safely start (`&`) and stop (`kill`) my own test process.",
+          "I can interpret Memory Pressure in Activity Monitor on 8 GB RAM."
+        ]
+      },
+      17: {
+        titlePl: "Wprowadzenie do systemów Linux i struktury katalogów",
+        titleEn: "Introduction to Linux Systems & Directory Hierarchy",
+        goalPl: "Swobodnie poruszać się po hierarchii katalogów Linux/Unix, odróżniać ścieżki bezwzględne od względnych oraz znać rolę kluczowych katalogów w pracy SOC.",
+        goalEn: "Navigate the Linux/Unix directory tree confidently, distinguish absolute from relative paths, and understand key directories used in SOC investigations.",
+        theoryPl: [
+          "W systemach Linux i macOS nie ma liter dysków jak C: czy D:. Cały system plików tworzy jedno wspólne drzewo zaczynające się od katalogu głównego `/` (root directory).",
+          "Kluczowe lokalizacje dla analityka SOC i administratora: `/etc` (pliki konfiguracyjne), `/var/log` (logi systemowe i usług), `/tmp` (pliki tymczasowe — częste miejsce zrzutu skryptów), `/home` lub `/Users` (katalogi użytkowników).",
+          "Ścieżka bezwzględna zaczyna się od `/` (np. `/var/log/system.log`) i zawsze wskazuje to samo miejsce. Ścieżka względna zależy od bieżącego katalogu roboczego."
+        ],
+        theoryEn: [
+          "Linux and macOS do not use drive letters like C: or D:. The entire filesystem forms a single tree starting at the root directory `/`.",
+          "Key directories for SOC analysts and admins: `/etc` (configuration), `/var/log` (system & service logs), `/tmp` (temporary files—often abused for staging scripts), and `/home` or `/Users` (user directories).",
+          "An absolute path starts with `/` (e.g., `/var/log/system.log`) and always points to the exact same target. A relative path depends on your current working directory."
+        ],
+        commands: [
+          { cmd: "pwd", descPl: "Wyświetla pełną ścieżkę bieżącego katalogu roboczego.", descEn: "Print current working directory path.", notePl: "Zawsze sprawdzaj przed wykonaniem operacji na plikach.", noteEn: "Verify location before running file operations." },
+          { cmd: "ls -la /var/log", descPl: "Listuje zawartość katalogu z logami wraz z ukrytymi plikami i szczegółami.", descEn: "List `/var/log` contents including hidden files and metadata.", notePl: "Zwróć uwagę na kolumnę daty modyfikacji i właściciela.", noteEn: "Check modification timestamps and file ownership." },
+          { cmd: "mkdir -p ~/soc_lab/lekcja17 && cd ~/soc_lab/lekcja17", descPl: "Tworzy czysty katalog ćwiczeniowy i przechodzi do niego.", descEn: "Creates a clean lab directory and moves into it.", notePl: "Flaga `-p` tworzy brakujące katalogi nadrzędne bez błędu.", noteEn: "The `-p` flag creates parent directories cleanly." }
+        ],
+        taskPl: "Utwórz katalog `~/soc_lab/lekcja17`, przejrzyj `/var/log` poleceniem `ls -la /var/log`, wybierz 3 pliki logów i zapisz w notatkach ich pełne ścieżki bezwzględne, daty modyfikacji oraz krótkie przeznaczenie.",
+        taskEn: "Create `~/soc_lab/lekcja17`, inspect `/var/log` with `ls -la /var/log`, pick 3 log files, and record their full absolute paths, modification timestamps, and purpose in your notes.",
+        glossary: [
+          ["Katalog główny", "Root directory (/)"],
+          ["Ścieżka bezwzględna", "Absolute path"],
+          ["Ścieżka względna", "Relative path"],
+          ["Dzienniki systemowe", "System logs (/var/log)"],
+          ["Katalog konfiguracji", "Configuration directory (/etc)"],
+          ["Pliki tymczasowe", "Temporary files (/tmp)"]
+        ],
+        checksPl: [
+          "Rozumiem strukturę pojedynczego drzewa katalogów zaczynającego się od `/`.",
+          "Potrafię podać różnicę między ścieżką bezwzględną a względną.",
+          "Znam przeznaczenie katalogów `/etc`, `/var/log` oraz `/tmp`."
+        ],
+        checksEn: [
+          "I understand the single-tree filesystem hierarchy starting at `/`.",
+          "I can explain the difference between absolute and relative paths.",
+          "I know the role of `/etc`, `/var/log`, and `/tmp`."
+        ]
+      }
+    };
+
+    const TOPIC_SEEDS = [
+      ["Podstawy architektury komputera i systemu macOS", "Computer Architecture & macOS Fundamentals"],
+      ["Sieci komputerowe, adresacja IP i protokół DNS", "Computer Networking, IP Addressing & DNS"],
+      ["Wiersz poleceń (Terminal) i nawigacja w systemie", "Command Line (Terminal) & System Navigation"],
+      ["Użytkownicy, grupy i uprawnienia dostępu", "Users, Groups & Access Permissions"],
+      ["Procesy systemowe, monitorowanie i aktywność komputera", "System Processes, Monitoring & Computer Activity"],
+      ["Usługi działające w tle i autostart (launchd / systemd)", "Background Services & Persistence (launchd / systemd)"],
+      ["Logi systemowe i podstawy analizy zdarzeń", "System Logs & Event Analysis Basics"],
+      ["Bezpieczeństwo kont, hasła, MFA i Passkeys", "Account Security, Passwords, MFA & Passkeys"],
+      ["Podstawy kryptografii: szyfrowanie i funkcje skrótu", "Cryptography Basics: Encryption & Hashing"],
+      ["Egzamin zbiorczy — weryfikacja fundamentów (1–10)", "Cumulative Review Exam — Foundations (1–10)"],
+      ["Bezpieczeństwo sieci, porty TCP/UDP i Firewall", "Network Security, TCP/UDP Ports & Firewall"],
+      ["Analiza ruchu sieciowego i pakietów (tcpdump)", "Network Traffic & Packet Analysis (tcpdump)"],
+      ["Administracja Linux — struktura systemu i plików", "Linux Administration — System & File Structure"],
+      ["Linux — zarządzanie użytkownikami, sudo i chmod", "Linux — Users, sudo & chmod Permissions"],
+      ["Zarządzanie pakietami, aktualizacje i powierzchnia ataku", "Package Management, Patching & Attack Surface"],
+      ["Analiza logów i wykrywanie prób Brute Force", "Log Analysis & Brute Force Detection"]
+    ];
+
+    function buildLesson(id) {
+      const stage = STAGES.find(s => id >= s.range[0] && id <= s.range[1]) || STAGES[0];
+      const isExam = id % 10 === 0;
+      if (CUSTOM_LESSONS[id]) {
+        return { id, stage, isExam, ...CUSTOM_LESSONS[id] };
+      }
+      if (id <= 16) {
+        const seed = TOPIC_SEEDS[id - 1];
+        return {
+          id,
+          stage,
+          isExam,
+          titlePl: seed[0],
+          titleEn: seed[1],
+          goalPl: `Utrwalenie fundamentów z zakresu: ${seed[0].toLowerCase()}.`,
+          goalEn: `Consolidate core foundations covering: ${seed[1].toLowerCase()}.`,
+          theoryPl: [
+            `Lekcja ${id} należy do bloku fundamentów (1–16) przerobionego na wcześniejszym etapie nauki.`,
+            "Wszystkie ćwiczenia realizowane są bezpiecznie na MacBooku (Intel i3 / 8 GB RAM) z użyciem wbudowanych narzędzi systemowych.",
+            "W podejściu SOC każde zdarzenie weryfikujemy na podstawie faktów, logów i dowodów, bez pochopnych założeń."
+          ],
+          theoryEn: [
+            `Lesson ${id} is part of the completed foundation block (1–16).`,
+            "All exercises are executed safely on your MacBook (Intel i3 / 8 GB RAM) using lightweight built-in tools.",
+            "In SOC workflows, every event is verified through facts, logs, and evidence rather than assumptions."
+          ],
+          commands: [
+            { cmd: `mkdir -p ~/soc_lab/lekcja${id} && cd ~/soc_lab/lekcja${id}`, descPl: "Przygotowanie folderu roboczego dla lekcji.", descEn: "Prepare workspace folder for the lesson.", notePl: "Utrzymuj porządek w katalogach laboratoryjnych.", noteEn: "Keep lab directories structured." }
+          ],
+          taskPl: `Przejrzyj swoje notatki z Lekcji ${id} i upewnij się, że kluczowe komendy oraz pojęcia są dla Ciebie w pełni zrozumiałe.`,
+          taskEn: `Review your notes for Lesson ${id} and confirm that key commands and concepts are clear.`,
+          glossary: [["Dziennik zdarzeń", "System log"], ["Dowód", "Evidence"], ["Uprawnienia", "Permissions"], ["Ruch sieciowy", "Network traffic"]],
+          checksPl: [`Materiał z Lekcji ${id} został przerobiony i zrozumiany.`],
+          checksEn: [`Material from Lesson ${id} has been completed and understood.`]
+        };
+      }
+
+      const stageThemes = {
+        1: ["Diagnostyka sprzętu, sieci i systemów operacyjnych", "Hardware, Network & OS Diagnostics"],
+        2: ["Administracja Linux, skrypty Python i środowisko laboratoryjne", "Linux Administration, Python Scripting & Lab Environment"],
+        3: ["Analiza SOC, reagowanie na incydenty i bezpieczeństwo aplikacji", "SOC Analysis, Incident Response & Web Security"],
+        4: ["Testy penetracyjne, rekonesans i scenariusze Red Team", "Penetration Testing, Reconnaissance & Red Team Scenarios"],
+        5: ["Automatyzacja pracy analityka z AI i bezpieczeństwo modeli", "AI-Driven SOC Automation & AI Security"],
+        6: ["Budowa portfolio, projekty końcowe i przygotowanie rekrutacyjne", "Portfolio Engineering, Capstone Projects & Job Readiness"]
+      };
+      const theme = stageThemes[stage.id];
+      const titlePl = isExam
+        ? `Egzamin kontrolny nr ${id / 10} — podsumowanie lekcji ${id - 9}–${id}`
+        : `${theme[0]} — moduł praktyczny #${id}`;
+      const titleEn = isExam
+        ? `Checkpoint Exam #${id / 10} — Review of Lessons ${id - 9}–${id}`
+        : `${theme[1]} — Practical Module #${id}`;
+
+      return {
+        id,
+        stage,
+        isExam,
+        titlePl,
+        titleEn,
+        goalPl: isExam
+          ? `Sprawdzenie praktyczne i teoretyczne materiału z bloku lekcji ${id - 9}–${id} przed przejściem dalej.`
+          : `Opanowanie praktycznych procedur i narzędzi z obszaru: ${theme[0].toLowerCase()}.`,
+        goalEn: isExam
+          ? `Practical and theoretical verification of lessons ${id - 9}–${id} before advancing.`
+          : `Master practical procedures and tools in: ${theme[1].toLowerCase()}.`,
+        theoryPl: [
+          `Każdy moduł w ${stage.pl.split(':')[0]} łączy zrozumienie mechanizmu działania systemu z konkretnym zastosowaniem w pracy analityka bezpieczeństwa.`,
+          "Pracujemy lekko i wydajnie na MacBooku (Intel i3 / 8 GB RAM): najpierw narzędzia natywne i CLI, a cięższe środowiska uruchamiamy tylko wtedy, gdy jest to niezbędne.",
+          "Zasada analityka SOC: obserwacja -> zebranie dowodów -> korelacja zdarzeń -> udokumentowany wniosek."
+        ],
+        theoryEn: [
+          `Each module in ${stage.en.split(':')[0]} connects underlying system mechanics with hands-on security analyst workflows.`,
+          "We keep labs lightweight for your MacBook (Intel i3 / 8 GB RAM): native CLI tools first, launching heavier environments only when strictly needed.",
+          "SOC Analyst workflow: observation -> evidence collection -> event correlation -> documented conclusion."
+        ],
+        commands: [
+          { cmd: `mkdir -p ~/soc_lab/lekcja${id} && cd ~/soc_lab/lekcja${id}`, descPl: "Utworzenie izolowanego katalogu roboczego na dzisiejsze ćwiczenie.", descEn: "Create an isolated working directory for today's lab.", notePl: "Dokumentuj wyniki w pliku raport.md w tym katalogu.", noteEn: "Document findings in report.md inside this directory." },
+          { cmd: `date -u +"%Y-%m-%dT%H:%M:%SZ" > ~/soc_lab/lekcja${id}/session.log`, descPl: "Zapis znacznika czasu UTC rozpoczęcia sesji laboratoryjnej.", descEn: "Record UTC timestamp for the start of the lab session.", notePl: "Czas UTC to standard w korelacji logów SOC.", noteEn: "UTC timestamps are standard in SOC log correlation." }
+        ],
+        taskPl: isExam
+          ? `Rozwiąż zestaw kontrolny z lekcji ${id - 9}–${id}, powtórz najsłabsze zagadnienie i zapisz podsumowanie w notatce.`
+          : `Wykonaj ćwiczenie laboratoryjne w katalogu ~/soc_lab/lekcja${id}, zanotuj obserwacje i uzupełnij punkty kontrolne poniżej.`,
+        taskEn: isExam
+          ? `Complete the checkpoint assessment for lessons ${id - 9}–${id}, review any weak spots, and log a summary in your notes.`
+          : `Complete the lab exercise inside ~/soc_lab/lekcja${id}, record your observations, and tick off the checkpoints below.`,
+        glossary: [
+          ["Korelacja zdarzeń", "Event correlation"],
+          ["Powierzchnia ataku", "Attack surface"],
+          ["Wskaźnik kompromitacji", "Indicator of Compromise (IoC)"],
+          ["Oś czasu incydentu", "Incident timeline"]
+        ],
+        checksPl: [
+          "Rozumiem teorię i potrafię wyjaśnić ją własnymi słowami.",
+          "Wykonałem praktykę w Terminalu i zapisałem wnioski w notatce."
+        ],
+        checksEn: [
+          "I understand the core theory and can explain it in my own words.",
+          "I completed the Terminal practice and saved my findings in the notes."
+        ]
+      };
+    }
+
+    const ALL_LESSONS = Array.from({ length: 500 }, (_, i) => buildLesson(i + 1));
+
+    const STORAGE_KEY = "cyber_500_map_state_v1";
+    function defaultState() {
+      const statuses = {};
+      for (let i = 1; i <= 16; i++) statuses[i] = "done";
+      statuses[17] = "progress";
+      return {
+        lang: "pl",
+        activeLesson: 17,
+        wallpaper: "assets/wallpapers/cyber-grid.svg",
+        statuses,
+        checks: {},
+        notes: {},
+        seconds: {}
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    })();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function formatTime(sec) {
+      const s = sec || 0;
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function applyWallpaper() {
+      if (state.wallpaper === "none") {
+        document.documentElement.style.setProperty("--wallpaper", "none");
+      } else if (state.wallpaper.startsWith("data:")) {
+        document.documentElement.style.setProperty("--wallpaper", `url('${state.wallpaper}')`);
+      } else {
+        document.documentElement.style.setProperty("--wallpaper", `url('${state.wallpaper}')`);
+      }
+    }
+
+    function populateFilters() {
+      const sf = document.getElementById("stageFilter");
+      const currentVal = sf.value || "all";
+      sf.innerHTML = `<option value="all">${state.lang === "pl" ? "Wszystkie etapy (1–500)" : "All Stages (1–500)"}</option>` +
+        STAGES.map(st => `<option value="${st.id}">${state.lang === "pl" ? st.pl : st.en}</option>`).join("");
+      sf.value = currentVal;
+
+      const stf = document.getElementById("statusFilter");
+      const curSt = stf.value || "all";
+      stf.innerHTML = state.lang === "pl"
+        ? `<option value="all">Wszystkie</option><option value="todo">Do zrobienia</option><option value="progress">W toku</option><option value="done">Ukończone</option>`
+        : `<option value="all">All</option><option value="todo">To do</option><option value="progress">In progress</option><option value="done">Completed</option>`;
+      stf.value = curSt;
+    }
+
+    function renderSidebar() {
+      const doneCount = Object.values(state.statuses).filter(v => v === "done").length;
+      const pct = ((doneCount / 500) * 100).toFixed(1);
+      document.getElementById("lblProgress").textContent = state.lang === "pl" ? "Postęp ogólny" : "Overall Progress";
+      document.getElementById("progressText").textContent = `${doneCount} / 500 (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const stageVal = document.getElementById("stageFilter").value;
+      const statusVal = document.getElementById("statusFilter").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = ALL_LESSONS.filter(l => {
+        if (stageVal !== "all" && l.stage.id !== Number(stageVal)) return false;
+        const st = state.statuses[l.id] || "todo";
+        if (statusVal !== "all" && st !== statusVal) return false;
+        if (q) {
+          const hay = `${l.id} ${l.titlePl} ${l.titleEn}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("lessonList");
+      listEl.innerHTML = filtered.map(l => {
+        const st = state.statuses[l.id] || "todo";
+        const stLabel = state.lang === "pl"
+          ? (st === "done" ? "Ukończona" : st === "progress" ? "W toku" : "Do zrobienia")
+          : (st === "done" ? "Done" : st === "progress" ? "Active" : "To do");
+        const cls = st === "done" ? "st-done" : st === "progress" ? "st-progress" : "st-todo";
+        const title = state.lang === "pl" ? l.titlePl : l.titleEn;
+        return `
+          <button class="lesson-item ${l.id === state.activeLesson ? "active" : ""} ${st === "done" ? "done" : ""} ${l.isExam ? "exam" : ""}" onclick="selectLesson(${l.id})">
+            <span style="font-size:12.5px;line-height:1.35;"><strong>#${l.id}</strong> · ${title}</span>
+            <span class="badge-status ${cls}">${stLabel}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderLesson() {
+      const l = ALL_LESSONS[state.activeLesson - 1];
+      const isPl = state.lang === "pl";
+      const st = state.statuses[l.id] || "todo";
+      const title = isPl ? l.titlePl : l.titleEn;
+      const stageName = isPl ? l.stage.pl : l.stage.en;
+      const goal = isPl ? l.goalPl : l.goalEn;
+      const theory = isPl ? l.theoryPl : l.theoryEn;
+      const task = isPl ? l.taskPl : l.taskEn;
+      const checks = isPl ? l.checksPl : l.checksEn;
+      const savedChecks = state.checks[l.id] || {};
+      const noteText = state.notes[l.id] || "";
+      const sec = state.seconds[l.id] || 0;
+
+      const main = document.getElementById("lessonDetail");
+      main.innerHTML = `
+        <div class="section-box" style="border-color:rgba(56,189,248,0.38);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:0.6px;">
+                ${isPl ? `Lekcja ${l.id} / 500` : `Lesson ${l.id} / 500`} · ${stageName}
+              </div>
+              <h2 style="margin:6px 0 0 0;font-size:21px;">${title}</h2>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="${st === "todo" ? "primary" : ""}" onclick="setStatus(${l.id}, 'todo')">${isPl ? "Do zrobienia" : "To do"}</button>
+              <button class="${st === "progress" ? "primary" : ""}" onclick="setStatus(${l.id}, 'progress')">${isPl ? "W toku" : "In progress"}</button>
+              <button class="${st === "done" ? "success" : ""}" onclick="setStatus(${l.id}, 'done')">${isPl ? "✓ Ukończona" : "✓ Completed"}</button>
+            </div>
+          </div>
+          <div class="meta-pills">
+            <span class="pill">MacBook Intel i3 · 8 GB RAM</span>
+            <span class="pill">${isPl ? "Czas bloku: ~3h" : "Target session: ~3h"}</span>
+            ${l.isExam ? `<span class="pill" style="border-color:#f59e0b;color:#fde68a;">${isPl ? "Egzamin kontrolny" : "Checkpoint Exam"}</span>` : ""}
+          </div>
+          <p style="margin:0;"><strong>${isPl ? "Cel lekcji:" : "Lesson Goal:"}</strong> ${goal}</p>
+        </div>
+
+        <div class="section-box">
+          <h3>1. ${isPl ? "Teoria w pigułce & Perspektywa SOC" : "Core Theory & SOC Perspective"}</h3>
+          <ul style="margin:0;padding-left:18px;">
+            ${theory.map(item => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="section-box">
+          <h3>2. ${isPl ? "Praktyka w Terminalu (macOS / Linux)" : "Terminal Practice (macOS / Linux)"}</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>${isPl ? "Komenda" : "Command"}</th>
+                <th>${isPl ? "Co robi" : "What it does"}</th>
+                <th>${isPl ? "Na co zwrócić uwagę" : "What to look for"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${l.commands.map((c, idx) => `
+                <tr>
+                  <td>
+                    <div class="cmd-row">
+                      <code>${c.cmd}</code>
+                      <button class="copy-btn" onclick="copyCmd(${l.id}, ${idx}, this)">${isPl ? "Kopiuj" : "Copy"}</button>
+                    </div>
+                  </td>
+                  <td>${isPl ? c.descPl : c.descEn}</td>
+                  <td>${isPl ? c.notePl : c.noteEn}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-box">
+          <h3>3. ${isPl ? "Zadanie do wykonania" : "Hands-on Task"}</h3>
+          <p style="margin:0;">${task}</p>
+        </div>
+
+        <div class="section-box">
+          <h3>4. ${isPl ? "Słowniczek techniczny PL ↔ EN" : "Technical Glossary PL ↔ EN"}</h3>
+          <div class="glossary-grid">
+            ${l.glossary.map(g => `<div class="glossary-item"><strong>${g[0]}</strong> — <span style="color:#7dd3fc;">${g[1]}</span></div>`).join("")}
+          </div>
+        </div>
+
+        <div class="section-box">
+          <h3>5. ${isPl ? "Punkty kontrolne, stoper i Twoje notatki" : "Checkpoints, Study Timer & Your Notes"}</h3>
+          <div style="margin-bottom:12px;">
+            ${checks.map((chk, idx) => `
+              <label class="chk-row">
+                <input type="checkbox" ${savedChecks[idx] ? "checked" : ""} onchange="toggleCheck(${l.id}, ${idx}, this.checked)" />
+                <span>${chk}</span>
+              </label>
+            `).join("")}
+          </div>
+
+          <div class="timer-bar" style="margin-bottom:12px;">
+            <span style="font-size:13px;font-weight:700;">⏱ ${isPl ? "Czas nauki na tej lekcji:" : "Logged study time:"}</span>
+            <code id="timerDisplay" style="font-size:15px;">${formatTime(sec)}</code>
+            <button onclick="toggleTimer()" id="btnTimerToggle" class="primary">${timerRunning ? (isPl ? "Pauza" : "Pause") : (isPl ? "Start stopera" : "Start timer")}</button>
+            <button onclick="addManualMinutes(30)">+30 min</button>
+          </div>
+
+          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">
+            ${isPl ? "Notatki robocze i wyniki z Terminala (zapisują się automatycznie):" : "Lab Notes & Terminal Outputs (auto-saved):"}
+          </label>
+          <textarea placeholder="${isPl ? "Wpisz tutaj swoje obserwacje, wyniki poleceń lub wnioski..." : "Write your lab observations, command outputs, or takeaways..."}" oninput="saveNote(${l.id}, this.value)">${noteText}</textarea>
+        </div>
+
+        <div class="nav-footer">
+          <button onclick="selectLesson(${Math.max(1, l.id - 1)})" ${l.id === 1 ? "disabled" : ""}>← ${isPl ? "Poprzednia lekcja" : "Previous Lesson"}</button>
+          <button class="primary" onclick="selectLesson(${Math.min(500, l.id + 1)})" ${l.id === 500 ? "disabled" : ""}>${isPl ? "Następna lekcja" : "Next Lesson"} →</button>
+        </div>
+      `;
+    }
+
+    window.selectLesson = function(id) {
+      state.activeLesson = id;
+      saveState();
+      renderSidebar();
+      renderLesson();
+    };
+
+    window.setStatus = function(id, status) {
+      state.statuses[id] = status;
+      saveState();
+      renderSidebar();
+      renderLesson();
+    };
+
+    window.toggleCheck = function(id, idx, checked) {
+      if (!state.checks[id]) state.checks[id] = {};
+      state.checks[id][idx] = checked;
+      saveState();
+    };
+
+    window.saveNote = function(id, val) {
+      state.notes[id] = val;
+      saveState();
+    };
+
+    window.copyCmd = function(id, idx, btn) {
+      const cmd = ALL_LESSONS[id - 1].commands[idx].cmd;
+      navigator.clipboard.writeText(cmd);
+      const old = btn.textContent;
+      btn.textContent = state.lang === "pl" ? "Skopiowano!" : "Copied!";
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    };
+
+    window.toggleTimer = function() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          const id = state.activeLesson;
+          state.seconds[id] = (state.seconds[id] || 0) + 1;
+          saveState();
+          const el = document.getElementById("timerDisplay");
+          if (el) el.textContent = formatTime(state.seconds[id]);
+        }, 1000);
+      }
+      renderLesson();
+    };
+
+    window.addManualMinutes = function(mins) {
+      const id = state.activeLesson;
+      state.seconds[id] = (state.seconds[id] || 0) + mins * 60;
+      saveState();
+      renderLesson();
+    };
+
+    function updateStaticLabels() {
+      const isPl = state.lang === "pl";
+      document.getElementById("appTitle").textContent = isPl
+        ? "Mapa Nauki IT & Cybersecurity — 500 Dni"
+        : "IT & Cybersecurity Learning Map — 500 Days";
+      document.getElementById("appSub").textContent = isPl
+        ? "MacBook Intel i3 · 8 GB RAM · Ścieżka Junior SOC Analyst"
+        : "MacBook Intel i3 · 8 GB RAM · Junior SOC Analyst Path";
+      document.getElementById("btnJump5").textContent = isPl ? "Lekcja 5" : "Lesson 5";
+      document.getElementById("btnJump17").textContent = isPl ? "Lekcja 17" : "Lesson 17";
+      document.getElementById("btnExport").textContent = isPl ? "Eksport JSON" : "Export JSON";
+      document.getElementById("btnImport").textContent = isPl ? "Import JSON" : "Import JSON";
+      document.getElementById("btnUploadBg").textContent = isPl ? "+ Własna tapeta" : "+ Custom wallpaper";
+      document.getElementById("searchInput").placeholder = isPl ? "Szukaj lekcji lub tematu..." : "Search lesson or topic...";
+
+      document.querySelectorAll(".lang-opt").forEach(el => {
+        el.classList.toggle("active", el.dataset.lang === state.lang);
+      });
+    }
+
+    document.getElementById("langSwitch").addEventListener("click", () => {
+      state.lang = state.lang === "pl" ? "en" : "pl";
+      saveState();
+      updateStaticLabels();
+      populateFilters();
+      renderSidebar();
+      renderLesson();
+    });
+
+    document.getElementById("wallpaperSelect").value = state.wallpaper.startsWith("data:") ? "assets/wallpapers/cyber-grid.svg" : state.wallpaper;
+    document.getElementById("wallpaperSelect").addEventListener("change", (e) => {
+      state.wallpaper = e.target.value;
+      saveState();
+      applyWallpaper();
+    });
+
+    document.getElementById("customWallpaperInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.wallpaper = reader.result;
+        saveState();
+        applyWallpaper();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnJump5").addEventListener("click", () => selectLesson(5));
+    document.getElementById("btnJump17").addEventListener("click", () => selectLesson(17));
+    document.getElementById("stageFilter").addEventListener("change", renderSidebar);
+    document.getElementById("statusFilter").addEventListener("change", renderSidebar);
+    document.getElementById("searchInput").addEventListener("input", renderSidebar);
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cyber-500-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          applyWallpaper();
+          updateStaticLabels();
+          populateFilters();
+          renderSidebar();
+          renderLesson();
+          alert(state.lang === "pl" ? "Postęp zaimportowany pomyślnie!" : "Progress imported successfully!");
+        } catch {
+          alert(state.lang === "pl" ? "Nieprawidłowy plik JSON." : "Invalid JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    applyWallpaper();
+    updateStaticLabels();
+    populateFilters();
+    renderSidebar();
+    renderLesson();
+  </script>
+</body>
+</html>
